@@ -267,8 +267,9 @@ pub struct Settings {
     /// View → Always dark (#60): dark whatever the system says (a desktop that reports no
     /// preference, or a dark MDM on a light desktop).
     pub always_dark: bool,
-    /// The look (#45): a built-in theme's id ("classic", the default) or a theme file's name in
-    /// the data folder's `themes` folder (crate::themefile).
+    /// The look (#45): a built-in theme's id ("tahoe", the default: MDM's premium look) or a
+    /// theme file's name in the data folder's `themes` folder (crate::themefile). A saved
+    /// "classic" stays the classic look: only a fresh install starts on Tahoe.
     pub theme: String,
     /// View → Draw with (#89): OpenGL or Direct3D (Windows only), used from the next start.
     /// None: MDM's default (`renderer::DEFAULT`), which may change.
@@ -718,7 +719,7 @@ impl Default for Settings {
             view: None,
             dark_mode_support: true,
             always_dark: false,
-            theme: "classic".into(),
+            theme: "tahoe".into(),
             renderer: None,
             window_system: None,
             interface_size: 100,

@@ -7671,6 +7671,9 @@ menu	Stop Download	Stop Download
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Support &MDM	Support &MDM
 #. menu command in the main window
+#. View → Theme: MDM's premium look (the Mac's design language, its own icon set)
+menu	Tahoe	Tahoe
+#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Te&xt	Te&xt

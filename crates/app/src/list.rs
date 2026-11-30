@@ -1092,6 +1092,26 @@ pub fn show(
             // The focused row's dotted outline only once the keyboard is in use, as every
             // control's focus (winui::keyboard_in_use).
             let has_focus = focus == Some(idx) && st.focused && keys_in_use;
+            // The sidebar look's row hover (Tahoe): a quiet tint under the pointer, as modern
+            // tables give; the classic look has none (as IDM's list).
+            let hovered_row = crate::theme::colors().sidebar
+                && !sel
+                && !picked
+                && resp
+                    .hover_pos()
+                    .map(english)
+                    .is_some_and(|h| h.y >= top && h.y < top + row_h());
+            if hovered_row {
+                let c = crate::theme::colors();
+                bp.rect_filled(
+                    screen(egui::Rect::from_min_max(
+                        pos2(cl, top),
+                        pos2(last_right, top + row_h()),
+                    )),
+                    0.0,
+                    c.subtle_hot,
+                );
+            }
             if sel || has_focus {
                 // The row above its grid line; the focused row has a dotted outline (every other
                 // pixel), in the fill's inverse on a selected row. Both modes alike.

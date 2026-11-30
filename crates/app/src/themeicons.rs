@@ -338,6 +338,27 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
         32: ["ui-to-tray-symbolic.png"];
         48: ["ui-to-tray-symbolic.png"]);
     sets.insert("metro".to_owned(), Arc::new(Set::from_files(metro, true)));
+    // Tahoe: MDM's own set for the Tahoe theme (assets/themes/tahoe/icons/LICENSE), one-colour
+    // SF-style outlines drawn for it (a magnet, a tray arrow and the split-button queue marks of
+    // its own), tinted with the theme's ink in light and dark.
+    let tahoe = builtin_files!("tahoe";
+    16: [
+        "cat-all-symbolic.svg", "cat-compressed-symbolic.svg", "cat-documents-symbolic.svg", "cat-finished-symbolic.svg", "cat-folder-open-symbolic.svg", "cat-folder-symbolic.svg", "cat-music-symbolic.svg", "cat-programs-symbolic.svg", "cat-queues-symbolic.svg", "cat-torrents-symbolic.svg",
+        "cat-unfinished-symbolic.svg", "cat-video-symbolic.svg", "ft-archive-symbolic.svg", "ft-audio-symbolic.svg", "ft-code-symbolic.svg", "ft-disk-image-symbolic.svg", "ft-document-symbolic.svg", "ft-executable-symbolic.svg", "ft-font-symbolic.svg", "ft-generic-symbolic.svg",
+        "ft-image-symbolic.svg", "ft-pdf-symbolic.svg", "ft-presentation-symbolic.svg", "ft-spreadsheet-symbolic.svg", "ft-text-symbolic.svg", "ft-torrent-symbolic.svg", "ft-video-symbolic.svg", "misc-down-symbolic.svg", "misc-emblem-ok-symbolic.svg", "misc-remove-symbolic.svg",
+        "misc-up-symbolic.svg", "st-checking-symbolic.svg", "st-complete-symbolic.svg", "st-downloading-symbolic.svg", "st-error-symbolic.svg", "st-paused-symbolic.svg", "st-queued-symbolic.svg", "st-seeding-symbolic.svg", "tb-add-torrent-symbolic.svg", "tb-add-url-symbolic.svg",
+        "tb-delete-completed-symbolic.svg", "tb-delete-symbolic.svg", "tb-options-symbolic.svg", "tb-resume-symbolic.svg", "tb-scheduler-symbolic.svg", "tb-start-queue-symbolic.svg", "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg", "tb-stop-symbolic.svg", "ui-close-symbolic.svg",
+        "ui-maximize-symbolic.svg", "ui-minimize-symbolic.svg", "ui-restore-symbolic.svg", "ui-to-tray-symbolic.svg",
+    ];
+    24: [
+        "cat-all-symbolic.svg", "cat-compressed-symbolic.svg", "cat-documents-symbolic.svg", "cat-finished-symbolic.svg", "cat-folder-open-symbolic.svg", "cat-folder-symbolic.svg", "cat-music-symbolic.svg", "cat-programs-symbolic.svg", "cat-queues-symbolic.svg", "cat-torrents-symbolic.svg",
+        "cat-unfinished-symbolic.svg", "cat-video-symbolic.svg", "ft-archive-symbolic.svg", "ft-audio-symbolic.svg", "ft-code-symbolic.svg", "ft-disk-image-symbolic.svg", "ft-document-symbolic.svg", "ft-executable-symbolic.svg", "ft-font-symbolic.svg", "ft-generic-symbolic.svg",
+        "ft-image-symbolic.svg", "ft-pdf-symbolic.svg", "ft-presentation-symbolic.svg", "ft-spreadsheet-symbolic.svg", "ft-text-symbolic.svg", "ft-torrent-symbolic.svg", "ft-video-symbolic.svg", "misc-down-symbolic.svg", "misc-emblem-ok-symbolic.svg", "misc-remove-symbolic.svg",
+        "misc-up-symbolic.svg", "st-checking-symbolic.svg", "st-complete-symbolic.svg", "st-downloading-symbolic.svg", "st-error-symbolic.svg", "st-paused-symbolic.svg", "st-queued-symbolic.svg", "st-seeding-symbolic.svg", "tb-add-torrent-symbolic.svg", "tb-add-url-symbolic.svg",
+        "tb-delete-completed-symbolic.svg", "tb-delete-symbolic.svg", "tb-options-symbolic.svg", "tb-resume-symbolic.svg", "tb-scheduler-symbolic.svg", "tb-start-queue-symbolic.svg", "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg", "tb-stop-symbolic.svg", "ui-close-symbolic.svg",
+        "ui-maximize-symbolic.svg", "ui-minimize-symbolic.svg", "ui-restore-symbolic.svg", "ui-to-tray-symbolic.svg",
+    ]);
+    sets.insert("tahoe".to_owned(), Arc::new(Set::from_files(tahoe, false)));
     // GNOME's adwaita-icon-theme 51.0 (LGPL-3, assets/themes/adwaita/icons/LICENSE), its files
     // as GNOME ships them: colour pictures at 16 pixels and drawings above, one-colour symbolic
     // icons tinted. The PDF, torrent-file and Hide to the notification area icons are MDM's

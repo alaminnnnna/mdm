@@ -257,8 +257,12 @@ MDM follows your system: when Windows (or your desktop's light/dark preference o
 - **Emerald**: a white canvas with one near-black ink and a ladder of
   neutral greys for structure, emerald fills that always carry near-black text rather than white,
   6-point corners on every control, and Metro's one-colour icons.
+- **Tahoe** (the default): MDM's premium look after the Mac's design language — warm neutral
+  surfaces in light, deep layered neutrals in dark (its own palette, not an inversion), one
+  restrained blue accent, a sidebar of categories with the chosen one filled, a compact toolbar,
+  quiet hairlines instead of grooves, and MDM's own one-colour "tahoe" icon set.
 
-![View → Theme open: Classic, Native, High contrast, Metro, Adwaita, Breeze, Luna, Aero, Aqua and Emerald, and Open themes folder](images/help/view-theme.webp)
+![View → Theme open: Classic, Tahoe, Native, High contrast, Metro, Adwaita, Breeze, Luna, Aero, Aqua and Emerald, and Open themes folder](images/help/view-theme.webp)
 *View → Theme switches at once, keeping the layout.*
 
 <!-- pictures -->

@@ -214,6 +214,7 @@ pub fn derive(s: &Seeds) -> Palette {
         focus_line_straight: false,
         access_keys_always: false,
         tree_chevrons: dark,
+        sidebar: false,
         segments,
         // The phone's bar: the same rows (they were made from this surface already).
         phone_segments: segments,

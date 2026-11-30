@@ -124,6 +124,12 @@ macro_rules! palette {
             pub access_keys_always: bool,
             /// The category tree's expanders: chevrons (dark look) or classic +/- boxes.
             pub tree_chevrons: bool,
+            /// The main window's left pane is a modern sidebar: full-bleed (no frame or caption
+            /// of its own), its rows the pane's whole width with the selected one filled in the
+            /// selection colour and its icon in the accent; the classic look keeps IDM's tree
+            /// in a box with connector dots. The toolbar follows it: a compact band of icon
+            /// buttons with labels under, no etched lines (Tahoe).
+            pub sidebar: bool,
             /// The progress window's segment bar.
             pub segments: Segments,
             /// The segment bar on the phone's download page ([`phone_segments`]).
@@ -161,6 +167,7 @@ macro_rules! palette {
                     focus_line_straight: dark,
                     access_keys_always: dark,
                     tree_chevrons: dark,
+                    sidebar: false,
                     segments: classic_segments(dark),
                     phone_segments: phone_segments(dark),
                     $($field: if dark { $dark } else { $light },)*
@@ -732,12 +739,17 @@ pub static CLASSIC: Theme = Theme {
 /// (written out above), then the ones shipped as theme files (`assets/themes/`, in the format
 /// users write, so they double as examples). Native follows the system and is made when chosen
 /// (`crate::native`).
-pub fn builtins() -> [&'static Theme; 9] {
+pub fn builtins() -> [&'static Theme; 10] {
     static HIGH_CONTRAST: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
         crate::themefile::builtin(
             "high-contrast",
             include_str!("../assets/themes/high-contrast.toml"),
         )
+    });
+    // Tahoe: MDM's premium look (the Mac's design language), first in the list after the
+    // classic one; its own icon set (`tahoe`) draws the SF-style outlines.
+    static TAHOE: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
+        crate::themefile::builtin("tahoe", include_str!("../assets/themes/tahoe.toml"))
     });
     // The style themes (#45): their era's look, the layout kept.
     static METRO: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
@@ -763,6 +775,7 @@ pub fn builtins() -> [&'static Theme; 9] {
     });
     [
         &CLASSIC,
+        &TAHOE,
         &HIGH_CONTRAST,
         &METRO,
         &ADWAITA,
@@ -996,17 +1009,27 @@ mod tests {
             assert_eq!(l.theme.name, name);
             assert!(l.theme.dark.dark && !l.theme.light.dark);
         }
-        let metro = builtins()[2];
+        // Tahoe sits at index 1 (after the classic look): its own icon set and the Mac's
+        // controls — a ring focus, Aqua check boxes, an Aqua title bar on Windows.
+        let tahoe = builtins()[1];
+        assert_eq!(tahoe.icon_set.as_deref(), Some("tahoe"));
+        assert_eq!(tahoe.controls.caption, CaptionLook::Aqua);
+        assert_eq!(tahoe.controls.focus, FocusLook::Ring);
+        assert_eq!(tahoe.controls.check, CheckLook::Aqua);
+        assert_eq!(tahoe.controls.field_focus, FieldFocus::Ring);
+        assert!(tahoe.light.sidebar && tahoe.dark.sidebar);
+        assert!(!CLASSIC.light.sidebar && !CLASSIC.dark.sidebar);
+        let metro = builtins()[3];
         assert_eq!(metro.icon_set.as_deref(), Some("metro"));
         assert_eq!(metro.controls.caption, CaptionLook::Metro);
         assert_eq!(metro.metrics.control_radius, 0.0);
-        let adwaita = builtins()[3];
+        let adwaita = builtins()[4];
         assert_eq!(adwaita.icon_set.as_deref(), Some("adwaita"));
         assert_eq!(adwaita.controls.caption, CaptionLook::Adwaita);
         assert_eq!(adwaita.controls.focus, FocusLook::Ring);
         assert_eq!(adwaita.controls.check, CheckLook::Adwaita);
         assert_eq!(adwaita.controls.field_focus, FieldFocus::Ring);
-        let breeze = builtins()[4];
+        let breeze = builtins()[5];
         assert_eq!(breeze.icon_set.as_deref(), Some("breeze"));
         assert_eq!(breeze.controls.caption, CaptionLook::Breeze);
         assert_eq!(breeze.controls.focus, FocusLook::Frame);
@@ -1016,7 +1039,7 @@ mod tests {
         // The era themes: their own buttons, boxes, bars and title bars, and icon sets.
         for (i, id, button, check, progress, caption) in [
             (
-                5,
+                6,
                 "luna",
                 ButtonLook::Luna,
                 CheckLook::Luna,
@@ -1024,7 +1047,7 @@ mod tests {
                 CaptionLook::Luna,
             ),
             (
-                6,
+                7,
                 "aero",
                 ButtonLook::Aero,
                 CheckLook::Aero,
@@ -1032,7 +1055,7 @@ mod tests {
                 CaptionLook::Aero,
             ),
             (
-                7,
+                8,
                 "aqua",
                 ButtonLook::Aqua,
                 CheckLook::Aqua,
@@ -1054,12 +1077,12 @@ mod tests {
         }
         // Aqua's keyboard focus is a ring, as Mac OS X draws it; Luna's and Aero's Windows'
         // dotted rectangle.
-        assert_eq!(builtins()[7].controls.focus, FocusLook::Ring);
-        assert_eq!(builtins()[5].controls.focus, FocusLook::Dotted);
+        assert_eq!(builtins()[8].controls.focus, FocusLook::Ring);
         assert_eq!(builtins()[6].controls.focus, FocusLook::Dotted);
+        assert_eq!(builtins()[7].controls.focus, FocusLook::Dotted);
         // Luna alone takes Windows XP's scroll bars, column headers and Tahoma menus, and its
         // light side the connections table's own background; the others keep theirs.
-        let luna = builtins()[5];
+        let luna = builtins()[6];
         assert_eq!(luna.controls.scroll, ScrollLook::Luna);
         assert_eq!(luna.controls.header, HeaderLook::Luna);
         assert_eq!(luna.controls.ui_font, UiFont::Tahoma);
@@ -1097,7 +1120,7 @@ mod tests {
         }
         // Emerald: flat 6-point corners, ring focus, and its chips inked rather than lettered
         // in white — the soft fill carries the near-black text in both variants.
-        let emerald = builtins()[8];
+        let emerald = builtins()[9];
         assert_eq!(emerald.metrics.control_radius, 6.0);
         assert_eq!(emerald.controls.field_focus, FieldFocus::Ring);
         assert_eq!(emerald.controls.focus, FocusLook::Ring);

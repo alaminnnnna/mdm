@@ -1,0 +1,402 @@
+# Tahoe: one of Mister Download Manager's built-in themes, MDM's premium look after the Mac's
+# design language (macOS Sequoia and Tahoe): warm neutral surfaces in light, deep layered
+# neutrals in dark (not an inversion), one restrained blue accent that means one thing —
+# selection and the "go" actions — and quiet structure. No gradients, no glass over content,
+# no glow: the craft is the spacing, the type sizes and the separators.
+#
+# The dark side is its own palette: the sidebar sits a step below the window, surfaces a step
+# above, separators hold 1:1 readability bands instead of lines, and the accent is lifted to
+# keep 4.5:1 as text on every surface it touches.
+#
+# Controls follow the Mac where MDM's painters allow: round-cornered fields with a focus ring,
+# flat buttons, a thin progress line, overlay scroll bars, a centred title bar with graphite
+# capsule buttons (caption = "aqua" draws those). The icons are MDM's own "tahoe" set:
+# one-colour SF-style outlines in the theme's ink.
+
+name = "Tahoe"
+icons = "mono"
+icon-set = "tahoe"
+
+[controls]
+field-focus = "ring"
+check = "aqua"
+button = "fluent"
+progress = "line"
+scroll = "overlay"
+caption = "aqua"
+focus = "ring"
+ui-font = "system"
+
+[sizes]
+radius = 6
+"radius.button" = 6
+"radius.part" = 4
+"radius.check" = 4
+"radius.flyout" = 10
+"radius.menu-item" = 6
+"radius.egui" = 6
+"radius.popup" = 8
+border = 1
+"focus-line" = 2
+"list.row" = 20
+"list.header" = 28
+
+[seeds.light]
+background = "#f5f5f7"
+surface = "#ffffff"
+header = "#f9f9fb"
+text = "#1d1d1f"
+accent = "#0a67d8"
+selection = "#e7f0fc"
+error = "#c42b1c"
+warning = "#9d5d00"
+success = "#0f7b0f"
+
+[seeds.dark]
+background = "#1e1e22"
+surface = "#28282e"
+header = "#232329"
+text = "#f5f5f7"
+accent = "#5aa9f8"
+selection = "#2c3f5e"
+error = "#ff8f80"
+warning = "#f7c35c"
+success = "#6ccb5f"
+
+[light]
+# The main window's left pane is a sidebar (rows the pane's whole width, the selected one
+# filled) and the toolbar takes its compact look: the switch palette.rs reads.
+sidebar = true
+
+# ---- the sidebar (the categories tree's roles) ----
+# The tree is the sidebar: one step below the window, no frame of its own, its rows full-width
+# with the selected one filled (chrome.rs's sidebar look paints the fill).
+tree = "#e8e8ed"
+"tree.frame" = "#e8e8ed"
+"tree.lines" = "#c9c9d1"
+"tree.expander" = "#68686d"
+
+# ---- window chrome ----
+# The menu bar fades into the window (one surface, a hairline under it), as the Mac's bars do.
+menubar = "#f5f5f7"
+"menubar.bottom" = "#f5f5f7"
+"menubar.line" = "#d8d8de"
+"menubar.hot" = "#e4e4ea"
+"menubar.open" = "#e4e4ea"
+
+# The toolbar band: the window's own surface; hover is a soft rounded square.
+"toolbar.line" = "#d8d8de"
+"toolbar.line.light" = "#f5f5f7"
+"toolbar.hot" = "#e9e9ef"
+"toolbar.hot.faint" = "#f0f0f5"
+"toolbar.pressed" = "#dedee5"
+"toolbar.hot.edge" = "#e9e9ef"
+"toolbar.hot.border" = "#d5d5dd"
+"toolbar.split.shadow" = "#d5d5dd"
+"toolbar.split.light" = "#f5f5f7"
+
+# ---- text ----
+"text.muted" = "#68686d"
+link = "#0a5bd1"
+
+# ---- lists: a hairline under the header only, no grooves ----
+list = "#ffffff"
+"list.frame" = "#ffffff"
+grid = "#f2f2f6"
+"list.grid" = "#f2f2f6"
+header = "#f9f9fb"
+"header.line" = "#e3e3ea"
+"header.sep" = "#e3e3ea"
+"header.sorted" = "#f0f0f5"
+"header.sort-arrow" = "#68686d"
+
+# ---- selection: a light tint that keeps near-black text (Apple's table selection) ----
+selection = "#e7f0fc"
+"selection.text" = "#1d1d1f"
+"selection.muted" = "#565661"
+"selection.inactive" = "#ececf1"
+"selection.focus" = "#0a67d8"
+
+# ---- fields and boxes ----
+field = "#ffffff"
+"field.border" = "#c9c9d1"
+"field.bottom" = "#c9c9d1"
+"field.disabled" = "#f2f2f6"
+"field.disabled.border" = "#dcdce3"
+"field.readonly" = "#f2f2f6"
+"field.readonly.border" = "#dcdce3"
+
+# ---- buttons: flat white faces, hairline borders, the accent carries its own ink ----
+button = "#ffffff"
+"button.hot" = "#f5f5f8"
+"button.pressed" = "#ececf1"
+"button.border" = "#c9c9d1"
+"button.bottom" = "#c9c9d1"
+"button.text" = "#1d1d1f"
+"button.text.pressed" = "#42424a"
+"button.default.border" = "#0a67d8"
+"button.default.bottom" = "#0a67d8"
+"button.disabled" = "#f2f2f6"
+"button.disabled.border" = "#dcdce3"
+"button.accent" = "#0a67d8"
+"button.accent.hot" = "#0b74ef"
+"button.accent.pressed" = "#095bc4"
+"button.accent.bottom" = "#095bc4"
+"button.accent.text" = "#ffffff"
+"button.accent.text.pressed" = "#ffffff"
+
+# ---- check boxes and radios: filled with the accent, a white tick ----
+check = "#ffffff"
+"check.hot" = "#f5f5f8"
+"check.pressed" = "#ececf1"
+"check.border" = "#c9c9d1"
+"check.border.hot" = "#b5b5bf"
+"check.border.pressed" = "#a1a1ad"
+"check.border.disabled" = "#dcdce3"
+"check.on" = "#0a67d8"
+"check.on.hot" = "#0b74ef"
+"check.on.pressed" = "#095bc4"
+"check.on.disabled" = "#c9c9d1"
+"check.mark" = "#ffffff"
+
+# ---- progress: a thin accent line on a quiet track ----
+"progress.track" = "#e3e3e8"
+"progress.bar" = "#0a67d8"
+"meter.track" = "#ececf1"
+"meter.edge" = "#dcdce3"
+"meter.fill" = "#0a67d8"
+
+# ---- the "go" actions keep the accent (one colour, one meaning) ----
+go = "#0a67d8"
+"go.edge" = "#095bc4"
+"go.ink" = "#ffffff"
+
+# ---- menus: white cards with a hairline and a soft rounded highlight ----
+menu = "#ffffff"
+"menu.item" = "#ffffff"
+"menu.hot" = "#e7f0fc"
+"menu.border" = "#d5d5dd"
+"menu.sep" = "#e3e3ea"
+"menu.text" = "#1d1d1f"
+"menu.glyph" = "#1d1d1f"
+"menu.text.disabled" = "#a1a1ad"
+
+# ---- scroll bars: overlay-thin, neutral thumbs ----
+"scroll.track" = "#f5f5f7"
+"scroll.corner" = "#f5f5f7"
+"scroll.thumb" = "#c1c1cb"
+"scroll.thumb.hot" = "#a8a8b4"
+"scroll.thumb.pressed" = "#8f8f9d"
+
+# ---- the title bar MDM draws on Windows: the window's surface, graphite capsules ----
+caption = "#f5f5f7"
+"caption.text" = "#1d1d1f"
+"caption.text.inactive" = "#98989f"
+"caption.hot" = "#0000000d"
+"caption.pressed" = "#00000017"
+"caption.button" = "#c9c9d1"
+"caption.close" = "#e0443e"
+"caption.close.text" = "#ffffff"
+
+# ---- group boxes, tabs and etched lines: hairlines, never grooves ----
+"group.line" = "#dcdce3"
+"etch.shadow" = "#e3e3ea"
+"etch.light" = "#ffffff"
+"tab.page" = "#ffffff"
+tab = "#f0f0f5"
+"tab.hot" = "#f5f5f8"
+chevron = "#68686d"
+"chevron.disabled" = "#a1a1ad"
+
+# ---- subtle parts (arrows, column headers): tinted, not outlined ----
+"subtle.hot" = "#e9e9ef"
+"subtle.pressed" = "#dedee5"
+"highlight.hot" = "#e7f0fc"
+"highlight.pressed" = "#d8e6fa"
+
+# ---- the progress window's segment bar: quiet blues, no rainbow ----
+"segments.done" = ["#7fb7f2", "#74b0f0", "#6aa8ee", "#5fa0ec", "#5598ea", "#4a90e8", "#4088e6", "#3a80e2", "#3478de", "#2e70d8", "#2868d2", "#2260cc", "#1c58c6"]
+"segments.border" = "#d5d5dd"
+"segments.corner" = "#d5d5dd"
+
+# ---- torrents' piece map: the accent for have, hairlines for the rest ----
+"pieces.have" = "#0a67d8"
+"pieces.partial" = "#a9cdef"
+"pieces.missing" = "#e3e3e8"
+
+# ---- egui's own widgets (tooltips, multi-line boxes) ----
+"egui.panel" = "#f5f5f7"
+"egui.window" = "#ffffff"
+"egui.window.border" = "#d5d5dd"
+"egui.text" = "#1d1d1f"
+"egui.selection.text" = "#ffffff"
+"egui.extreme" = "#ffffff"
+"egui.faint" = "#00000000"
+"egui.widget" = "#ffffff"
+"egui.widget.border" = "#c9c9d1"
+
+[dark]
+sidebar = true
+
+# ---- the sidebar: a step below the window, the Mac's layering ----
+tree = "#17171a"
+"tree.frame" = "#17171a"
+"tree.lines" = "#33333c"
+"tree.expander" = "#98989f"
+
+# ---- window chrome: one surface with hairlines ----
+menubar = "#1e1e22"
+"menubar.bottom" = "#1e1e22"
+"menubar.line" = "#32323a"
+"menubar.hot" = "#33333c"
+"menubar.open" = "#33333c"
+
+"toolbar.line" = "#32323a"
+"toolbar.line.light" = "#1e1e22"
+"toolbar.hot" = "#35353e"
+"toolbar.hot.faint" = "#2e2e36"
+"toolbar.pressed" = "#3d3d47"
+"toolbar.hot.edge" = "#35353e"
+"toolbar.hot.border" = "#45454f"
+"toolbar.split.shadow" = "#45454f"
+"toolbar.split.light" = "#1e1e22"
+
+# ---- text ----
+"text.muted" = "#98989f"
+link = "#6cb2fb"
+
+# ---- lists ----
+list = "#28282e"
+"list.frame" = "#28282e"
+grid = "#2e2e35"
+"list.grid" = "#2e2e35"
+header = "#232329"
+"header.line" = "#33333c"
+"header.sep" = "#33333c"
+"header.sorted" = "#2a2a31"
+"header.sort-arrow" = "#98989f"
+
+# ---- selection: a lifted fill that keeps the light text ----
+selection = "#2c3f5e"
+"selection.text" = "#f5f5f7"
+"selection.muted" = "#b9c4d6"
+"selection.inactive" = "#33333c"
+"selection.focus" = "#5aa9f8"
+
+# ---- fields ----
+field = "#1a1a1e"
+"field.border" = "#3d3d47"
+"field.bottom" = "#3d3d47"
+"field.disabled" = "#232329"
+"field.disabled.border" = "#33333c"
+"field.readonly" = "#232329"
+"field.readonly.border" = "#33333c"
+
+# ---- buttons ----
+button = "#33333a"
+"button.hot" = "#3a3a42"
+"button.pressed" = "#2c2c33"
+"button.border" = "#45454f"
+"button.bottom" = "#45454f"
+"button.text" = "#f5f5f7"
+"button.text.pressed" = "#c9c9d1"
+"button.default.border" = "#2f6fca"
+"button.default.bottom" = "#2f6fca"
+"button.disabled" = "#26262c"
+"button.disabled.border" = "#33333c"
+"button.accent" = "#2f6fca"
+"button.accent.hot" = "#3a7ad6"
+"button.accent.pressed" = "#2760b4"
+"button.accent.bottom" = "#2760b4"
+"button.accent.text" = "#ffffff"
+"button.accent.text.pressed" = "#ffffff"
+
+# ---- check boxes and radios ----
+check = "#1a1a1e"
+"check.hot" = "#232329"
+"check.pressed" = "#2c2c33"
+"check.border" = "#4a4a55"
+"check.border.hot" = "#5a5a66"
+"check.border.pressed" = "#6a6a77"
+"check.border.disabled" = "#33333c"
+"check.on" = "#2f6fca"
+"check.on.hot" = "#3a7ad6"
+"check.on.pressed" = "#2760b4"
+"check.on.disabled" = "#3a3a42"
+"check.mark" = "#ffffff"
+
+# ---- progress ----
+"progress.track" = "#33333a"
+"progress.bar" = "#5aa9f8"
+"meter.track" = "#232329"
+"meter.edge" = "#3d3d47"
+"meter.fill" = "#5aa9f8"
+
+# ---- the "go" actions ----
+go = "#2f6fca"
+"go.edge" = "#2760b4"
+"go.ink" = "#ffffff"
+
+# ---- menus: dark cards ----
+menu = "#2a2a30"
+"menu.item" = "#2a2a30"
+"menu.hot" = "#2c3f5e"
+"menu.border" = "#3d3d47"
+"menu.sep" = "#33333c"
+"menu.text" = "#f5f5f7"
+"menu.glyph" = "#f5f5f7"
+"menu.text.disabled" = "#6a6a73"
+
+# ---- scroll bars ----
+"scroll.track" = "#1e1e22"
+"scroll.corner" = "#1e1e22"
+"scroll.thumb" = "#4a4a55"
+"scroll.thumb.hot" = "#5a5a66"
+"scroll.thumb.pressed" = "#6a6a77"
+
+# ---- the drawn title bar ----
+caption = "#1e1e22"
+"caption.text" = "#f5f5f7"
+"caption.text.inactive" = "#6a6a73"
+"caption.hot" = "#ffffff12"
+"caption.pressed" = "#ffffff1e"
+"caption.button" = "#4a4a55"
+"caption.close" = "#d0403a"
+"caption.close.text" = "#ffffff"
+
+# ---- group boxes, tabs ----
+"group.line" = "#33333c"
+"etch.shadow" = "#2a2a31"
+"etch.light" = "#3d3d47"
+"tab.page" = "#28282e"
+tab = "#232329"
+"tab.hot" = "#2e2e36"
+chevron = "#98989f"
+"chevron.disabled" = "#6a6a73"
+
+# ---- subtle parts ----
+"subtle.hot" = "#33333c"
+"subtle.pressed" = "#3d3d47"
+"highlight.hot" = "#2c3f5e"
+"highlight.pressed" = "#334870"
+
+# ---- the progress window's segment bar ----
+"segments.done" = ["#2a4f7e", "#2f5688", "#345d92", "#39649c", "#3e6ba6", "#4372b0", "#4879ba", "#4d80c4", "#5287ce", "#578ed8", "#5c95e2", "#619cec", "#66a3f6"]
+"segments.border" = "#3d3d47"
+"segments.corner" = "#3d3d47"
+
+# ---- torrents' piece map ----
+"pieces.have" = "#5aa9f8"
+"pieces.partial" = "#2c3f5e"
+"pieces.missing" = "#232329"
+
+# ---- egui's own widgets ----
+"egui.panel" = "#1e1e22"
+"egui.window" = "#2a2a30"
+"egui.window.border" = "#3d3d47"
+"egui.text" = "#f5f5f7"
+"egui.selection.text" = "#f5f5f7"
+"egui.extreme" = "#131316"
+"egui.faint" = "#ffffff05"
+"egui.widget" = "#33333a"
+"egui.widget.border" = "#45454f"
