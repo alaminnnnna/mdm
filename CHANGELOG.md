@@ -624,10 +624,11 @@ These changes come in version 0.6.0.
 
 ## [0.5.2] - 2026-11-09
 
-A big fixes release: YouTube and video downloads, crashes and freezes, downloads on slow disks, the Mac helper, plus a Safari extension, far more file types and a few new columns and options.
+A big fixes release: YouTube and video downloads, crashes and freezes, downloads on slow disks, the Mac helper, plus a Safari extension, far more file types and a few new columns and options. This fork's build adds the **Tahoe** theme.
 
 ### Added
 
+- **The Tahoe theme** (this fork's signature change): a premium look after the Mac's design language (macOS Sequoia and Tahoe), built as a first-class theme in MDM's theme architecture so every one of the 28 screens picks it up through the shared palette, with the classic look one menu away under **View → Theme**. Warm neutral surfaces in light mode; a dark mode that is its own palette, not an inversion — the sidebar a step below the window, surfaces a step above, separators holding 1:1 readability bands. One blue accent, one meaning: selection and the go actions, nothing else. A real sidebar with filled category rows and 54 one-colour SF-style outline icons drawn for it; hairlines instead of etched grooves, flat buttons, a thin progress line, overlay scroll bars, a centred title bar with graphite capsule buttons. Every text pair verified ≥ 4.5:1 (WCAG AA), by script and by the palette test over all built-in themes.
 - **Torrent → Files…**: the list of a torrent's files for any torrent, running, stopped or finished, with a box to choose each (also a Files… button in File Properties).
 - **Two columns for torrents in the download list** ([#357](https://github.com/anefzaoui/misterdownloadmanager/issues/357)): **Peers** (those a torrent has connected while it runs, seeders and leechers alike) and **Share ratio** (what it has sent against what it took), after **Transfer rate**. A layout saved before them gets them there.
 - The extension's **Media on this page** can name a file after its page: **Prefix media file names with the page title** puts the page's title before the file's own name. Off as installed.
