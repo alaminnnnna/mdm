@@ -61,7 +61,7 @@
 <p align="center">
   <a href="https://github.com/alaminnnnna/mdm/releases/latest"><img src="https://img.shields.io/github/v/release/alaminnnnna/mdm?logo=github" alt="Latest release"></a>
   <a href="https://github.com/alaminnnnna/mdm/releases"><img src="https://img.shields.io/github/downloads/alaminnnnna/mdm/total?logo=github" alt="Downloads"></a>
-  <a href="https://github.com/anefzaoui/misterdownloadmanager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/alaminnnnna/mdm/ci.yml?logo=github&label=ci" alt="CI"></a>
+  <a href="https://github.com/alaminnnnna/mdm/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/alaminnnnna/mdm/ci.yml?logo=github&label=ci" alt="CI"></a>
   <a href="https://github.com/anefzaoui/misterdownloadmanager/stargazers"><img src="https://img.shields.io/github/stars/anefzaoui/misterdownloadmanager?logo=github" alt="GitHub stars"></a>
   <a href="https://addons.mozilla.org/firefox/addon/mister-download-manager/"><img src="https://img.shields.io/amo/v/mister-download-manager?logo=firefoxbrowser&label=Firefox%20add-on" alt="Firefox add-on"></a>
   <a href="https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"><img src="https://img.shields.io/chrome-web-store/v/ejoleppdfgjdndddcjoehopknmlglojp?logo=googlechrome&label=Chrome%20Web%20Store" alt="Chrome Web Store"></a>
